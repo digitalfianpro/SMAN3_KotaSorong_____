@@ -124,7 +124,7 @@
     <!-- Loading Overlay -->
     <div id="loading-overlay" class="fixed inset-0 bg-slate-100/90 backdrop-blur-sm z-[60] flex flex-col items-center justify-center transition-opacity duration-100">
         <div class="w-16 h-16 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p id="loading-text" class="text-amber-600 font-bold tracking-widest uppercase animate-pulse">Menyiapkan Aplikasi...</p>
+        <p id="loading-text" class="text-amber-600 font-bold tracking-widest uppercase animate-pulse text-center px-4">Menyiapkan Aplikasi...</p>
     </div>
 
     <!-- NOTIFIKASI TOAST KUSTOM -->
@@ -271,7 +271,6 @@
                     <button onclick="window.switchMode('Harian')" id="tab-harian" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-amber-500 text-slate-900 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md whitespace-nowrap">Absen Harian</button>
                     <button onclick="window.switchMode('Mingguan')" id="tab-mingguan" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-300 font-bold text-xs sm:text-sm tracking-wide transition-all whitespace-nowrap">Rekap Mingguan</button>
                     <button onclick="window.switchMode('Bulanan')" id="tab-bulanan" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-300 font-bold text-xs sm:text-sm tracking-wide transition-all whitespace-nowrap">Rekap Bulanan</button>
-                    <!-- TAMBAHAN TAB REKAP SEMESTER -->
                     <button onclick="window.switchMode('Semester')" id="tab-semester" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-300 font-bold text-xs sm:text-sm tracking-wide transition-all whitespace-nowrap">Rekap Semester</button>
                 </div>
 
@@ -294,7 +293,7 @@
                 <button onclick="window.triggerExcelUpload()" class="flex items-center justify-center gap-2 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-700 py-2.5 sm:py-3.5 px-3 rounded-lg sm:rounded-xl shadow-sm font-bold text-xs sm:text-sm active:scale-95 transition-transform col-span-2 sm:col-span-1">
                     <i data-lucide="upload" class="w-4 h-4 sm:w-5 sm:h-5"></i> Unggah Excel
                 </button>
-                <input type="file" id="file-upload" accept=".csv, .xlsx, .xls" class="hidden" />
+                <input type="file" id="file-upload" accept=".xlsx, .xls, .csv, .ods" class="hidden" />
 
                 <button onclick="window.openGuruModal()" class="flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white py-2.5 sm:py-3.5 px-3 rounded-lg sm:rounded-xl shadow-sm font-bold text-xs sm:text-sm active:scale-95 transition-transform">
                     <i data-lucide="user-check" class="w-4 h-4 sm:w-5 sm:h-5"></i> Data Guru BK
@@ -335,11 +334,11 @@
                     <table class="w-full text-left border-collapse bg-white">
                         <thead>
                             <tr class="bg-slate-100 border-b border-slate-300 text-slate-700 print:bg-white print:border-black print:border-y-2 print:text-black">
-                                <th class="py-3 px-2 sm:py-5 sm:px-5 font-bold text-center w-10 sm:w-16 text-[10px] sm:text-sm tracking-wider uppercase">No</th>
-                                <th class="py-3 px-2 sm:py-5 sm:px-5 font-bold text-[10px] sm:text-sm tracking-wider uppercase">Nama Lengkap</th>
-                                <th class="py-3 px-2 sm:py-5 sm:px-5 font-bold text-[10px] sm:text-sm tracking-wider uppercase text-center">Kelas</th>
-                                <th class="py-3 px-2 sm:py-5 sm:px-5 font-bold text-center text-[10px] sm:text-sm tracking-wider uppercase">Status (<span id="table-date-label"></span>)</th>
-                                <th class="py-3 px-2 sm:py-5 sm:px-5 font-bold text-center w-12 sm:w-20 text-[10px] sm:text-sm tracking-wider uppercase no-print">Aksi</th>
+                                <th class="py-3 px-2 sm:py-5 sm:px-4 font-bold text-center w-10 sm:w-16 text-[10px] sm:text-sm tracking-wider uppercase">No</th>
+                                <th class="py-3 px-2 sm:py-5 sm:px-4 font-bold text-[10px] sm:text-sm tracking-wider uppercase">Nama Lengkap</th>
+                                <th class="py-3 px-2 sm:py-5 sm:px-4 font-bold text-[10px] sm:text-sm tracking-wider uppercase text-center">Kelas</th>
+                                <th class="py-3 px-2 sm:py-5 sm:px-4 font-bold text-center text-[10px] sm:text-sm tracking-wider uppercase">Status (<span id="table-date-label"></span>)</th>
+                                <th class="py-3 px-2 sm:py-5 sm:px-4 font-bold text-center w-12 sm:w-20 text-[10px] sm:text-sm tracking-wider uppercase no-print">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="daily-table-body" class="divide-y divide-slate-200 print:divide-black text-slate-800">
@@ -370,12 +369,13 @@
     <div id="modal-input" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 transition-opacity">
         <div class="glass-panel bg-white/95 w-full max-w-md rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] overflow-hidden scale-95 transition-transform duration-200" id="modal-content">
             <div class="flex justify-between items-center p-4 sm:p-6 border-b border-slate-200">
-                <h2 class="text-lg sm:text-xl font-extrabold text-amber-600">Input Data Siswa</h2>
+                <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold text-amber-600">Input Data Siswa</h2>
                 <button type="button" onclick="window.closeModal()" class="text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-1.5 sm:p-2 rounded-xl transition-colors">
                     <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </button>
             </div>
             <form id="form-add-student" class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+                <input type="hidden" id="input-id" value="" />
                 <div>
                     <label class="block text-xs sm:text-sm font-bold text-slate-600 mb-1 sm:mb-2 uppercase tracking-wide">Nama Lengkap Siswa</label>
                     <input type="text" id="input-nama" class="w-full px-4 py-2.5 sm:py-3.5 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-800 transition-all text-sm shadow-sm" placeholder="Ketik nama siswa..." required />
@@ -435,7 +435,7 @@
         let auth = null;
         let isFirebaseActive = false;
         
-        // PENGATURAN PATH DATABASE (BEBAS DIGUNAKAN DI GITHUB PAGES)
+        // PENGATURAN PATH DATABASE
         const appId = 'absensisman3-dd0e0'; 
         
         function getStudentsCol() {
@@ -529,7 +529,7 @@
             btnOk?.addEventListener('click', handleOk);
         };
 
-        // --- 1. SINKRONISASI FORCE REFRESH PARALEL ---
+        // --- SINKRONISASI FORCE REFRESH PARALEL ---
         window.refreshData = async function() {
             const icon = document.getElementById('refresh-icon');
             if (icon) icon.classList.add('animate-spin');
@@ -571,7 +571,8 @@
             }
         };
 
-        // --- 2. AKSI SEKETIKA TOMBOL ABSENSI ---
+        // --- STREAMING_CHUNK: Menghubungkan fungsi absensi real-time ke database... ---
+        // --- AKSI SEKETIKA TOMBOL ABSENSI ---
         window.setAbsen = function(studentId, newStatus) {
             const targetIndex = window.studentsData.findIndex(s => s.id === studentId);
             if (targetIndex !== -1) {
@@ -763,6 +764,7 @@
 
         function getStatus(student) { return (student.attendance && student.attendance[window.currentDate]) ? student.attendance[window.currentDate] : ''; }
 
+        // --- STREAMING_CHUNK: Merender tabel harian baru... ---
         function renderDailyTable() {
             const tableBody = document.getElementById('daily-table-body');
             if (!tableBody) return;
@@ -777,10 +779,10 @@
                     if(status === 'Hadir') hadir++; else if(status === 'Izin') izin++; else if(status === 'Sakit') sakit++; else if(status === 'Alpa') alpa++;
                     html += `
                     <tr class="hover:bg-slate-50 transition-colors border-b border-slate-200">
-                        <td class="py-2 px-2 sm:px-5 text-center font-bold text-slate-500 print:text-black w-10 sm:w-16 text-xs sm:text-sm">${index + 1}</td>
-                        <td class="py-2 px-2 sm:px-5 font-bold text-slate-700 print:text-black whitespace-nowrap overflow-hidden text-ellipsis text-xs sm:text-sm max-w-[200px] print:max-w-none print:whitespace-normal">${student.nama}</td>
-                        <td class="py-2 px-2 sm:px-5 text-slate-500 font-medium text-center print:text-black whitespace-nowrap text-[10px] sm:text-sm">${student.kelas}</td>
-                        <td class="py-2 px-2 sm:px-5">
+                        <td class="py-2 px-2 sm:px-4 text-center font-bold text-slate-500 print:text-black w-10 sm:w-16 text-xs sm:text-sm">${index + 1}</td>
+                        <td class="py-2 px-2 sm:px-4 font-bold text-slate-700 print:text-black whitespace-nowrap overflow-hidden text-ellipsis text-xs sm:text-sm max-w-[180px] print:max-w-none print:whitespace-normal">${student.nama}</td>
+                        <td class="py-2 px-2 sm:px-4 text-slate-500 font-medium text-center print:text-black whitespace-nowrap text-[10px] sm:text-sm">${student.kelas}</td>
+                        <td class="py-2 px-2 sm:px-4">
                             <div class="flex justify-center gap-1 sm:gap-2 no-print flex-wrap">
                                 <button type="button" onclick="window.setAbsen('${student.id}', 'Hadir')" class="px-1.5 py-1 sm:px-3 sm:py-1.5 rounded-md text-[9px] sm:text-xs font-bold transition-all status-btn ${status === 'Hadir' ? 'status-hadir scale-105' : 'hover:scale-105'}">HADIR</button>
                                 <button type="button" onclick="window.setAbsen('${student.id}', 'Izin')" class="px-1.5 py-1 sm:px-3 sm:py-1.5 rounded-md text-[9px] sm:text-xs font-bold transition-all status-btn ${status === 'Izin' ? 'status-izin scale-105' : 'hover:scale-105'}">IZIN</button>
@@ -789,8 +791,11 @@
                             </div>
                             <div class="hidden print-flex justify-center font-bold text-black text-xs sm:text-sm uppercase">${status || '-'}</div>
                         </td>
-                        <td class="py-2 px-2 sm:px-5 text-center no-print">
-                            <button type="button" onclick="window.deleteStudent('${student.id}')" class="p-1 sm:p-2.5 text-rose-500 hover:bg-rose-100 rounded-md transition-all hover:scale-110" title="Hapus">
+                        <td class="py-2 px-2 sm:px-4 text-center no-print flex items-center justify-center gap-1">
+                            <button type="button" onclick="window.editStudent('${student.id}')" class="p-1 sm:p-2 text-amber-500 hover:bg-amber-100 rounded-md transition-all hover:scale-110" title="Edit">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="window.deleteStudent('${student.id}')" class="p-1 sm:p-2 text-rose-500 hover:bg-rose-100 rounded-md transition-all hover:scale-110" title="Hapus">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </td>
@@ -808,6 +813,7 @@
             const statAlpa = document.getElementById('stat-alpa'); if(statAlpa) statAlpa.innerText = alpa;
         }
 
+        // --- STREAMING_CHUNK: Menyusun struktur tabel mingguan baru... ---
         function generateWeeklyHTML() {
             const curr = new Date(window.currentDate);
             const diff = curr.getDate() - curr.getDay() + (curr.getDay() === 0 ? -6 : 1);
@@ -819,7 +825,7 @@
             let html = `<table class="w-full bg-white text-slate-800 border-collapse border border-slate-300 text-xs sm:text-sm print:text-[10pt]">
                 <thead><tr class="bg-slate-100 border-b border-slate-300 text-slate-700">
                 <th class="py-2 px-2 border border-slate-300 font-bold text-center w-8 sm:w-10">No</th>
-                <th class="py-2 px-2 border border-slate-300 font-bold w-1/4 sm:w-1/3">Nama Lengkap</th>
+                <th class="py-2 px-2 border border-slate-300 font-bold w-1/3 sm:w-1/2">Nama Lengkap</th>
                 <th class="py-2 px-2 border border-slate-300 font-bold text-center w-16 sm:w-24">Kelas</th>`;
             dayNames.forEach((dName, i) => { html += `<th class="py-2 px-2 border border-slate-300 font-bold text-center uppercase">${dName}<br><span class="font-medium">${dates[i].substring(5)}</span></th>`; });
             html += `</tr></thead><tbody>`;
@@ -837,6 +843,7 @@
             return html + `</tbody></table>`;
         }
 
+        // --- STREAMING_CHUNK: Menyusun kerangka tabel bulanan baru... ---
         function generateMonthlyHTML() {
             const prefix = window.currentDate.substring(0, 7);
             let html = `<table class="w-full bg-white text-slate-800 border-collapse border border-slate-300 text-xs sm:text-sm print:text-[10pt]">
@@ -921,9 +928,37 @@
             return html + `</tbody></table>`;
         }
 
-        // --- MENGGUNAKAN WINDOW BINDING SECARA LANGSUNG AGAR TOMBOL RESPONSIF ---
-
         window.openModal = function() {
+            const titleEl = document.getElementById('modal-title');
+            if (titleEl) titleEl.innerText = "Input Data Siswa";
+            const idEl = document.getElementById('input-id');
+            if (idEl) idEl.value = "";
+            const namaEl = document.getElementById('input-nama');
+            if (namaEl) namaEl.value = "";
+            const kelasEl = document.getElementById('input-kelas');
+            if (kelasEl) kelasEl.value = "";
+
+            const el = document.getElementById('modal-input');
+            if (el) el.classList.remove('hidden');
+            setTimeout(() => { 
+                const content = document.getElementById('modal-content');
+                if (content) content.classList.replace('scale-95', 'scale-100'); 
+            }, 10);
+        }
+
+        window.editStudent = function(studentId) {
+            const student = window.studentsData.find(s => s.id === studentId);
+            if (!student) return;
+
+            const titleEl = document.getElementById('modal-title');
+            if (titleEl) titleEl.innerText = "Edit Data Siswa";
+            const idEl = document.getElementById('input-id');
+            if (idEl) idEl.value = student.id;
+            const namaEl = document.getElementById('input-nama');
+            if (namaEl) namaEl.value = student.nama;
+            const kelasEl = document.getElementById('input-kelas');
+            if (kelasEl) kelasEl.value = student.kelas;
+
             const el = document.getElementById('modal-input');
             if (el) el.classList.remove('hidden');
             setTimeout(() => { 
@@ -964,17 +999,43 @@
             }, 100);
         }
 
-        // FUNGSI DOWNLOAD TEMPLATE EXCEL
+        // --- STREAMING_CHUNK: Menyusun modul template Excel baru tanpa kolom NISN... ---
+        // FUNGSI DOWNLOAD TEMPLATE EXCEL ASLI (.XLSX) TANPA KOLOM NISN
         window.downloadTemplate = function() {
-            const csvContent = "No.;Nama Siswa;Kelas\n1;Contoh Nama Siswa;12 MIPA 1\n2;Andi Pratama;12 MIPA 2";
-            const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a"); 
-            link.setAttribute("href", URL.createObjectURL(blob)); 
-            link.setAttribute("download", "Template_Absensi_SMAN3.csv");
-            document.body.appendChild(link); 
-            link.click(); 
-            document.body.removeChild(link);
-            window.showToast("Template Excel berhasil diunduh.");
+            if (typeof XLSX === 'undefined') { 
+                window.showToast("Sistem sedang memuat modul Excel. Ulangi sejenak.", "error"); 
+                return; 
+            }
+            try {
+                // Membuat struktur data array untuk tabel Excel dengan kolom terpisah
+                const data = [
+                    ["No.", "Nama Siswa", "Kelas"],
+                    [1, "Andi Pratama", "12 MIPA 1"],
+                    [2, "Siti Rahma", "12 MIPA 2"],
+                    [3, "Budi Santoso", "12 IPS 1"]
+                ];
+                
+                // Konversi array menjadi Worksheet
+                const ws = XLSX.utils.aoa_to_sheet(data);
+                
+                // Atur lebar kolom agar rapi secara otomatis saat dibuka di Excel
+                ws['!cols'] = [
+                    { wch: 6 },   // Lebar kolom No.
+                    { wch: 32 },  // Lebar kolom Nama Siswa
+                    { wch: 16 }   // Lebar kolom Kelas
+                ];
+
+                // Buat Workbook baru
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Daftar Siswa SMAN 3");
+                
+                // Unduh langsung sebagai file .xlsx
+                XLSX.writeFile(wb, "Template_Absensi_SMAN3.xlsx");
+                window.showToast("Template Excel (.xlsx) berhasil diunduh!", "success");
+            } catch (err) {
+                console.error("Gagal membuat berkas Excel:", err);
+                window.showToast("Gagal mengunduh template Excel.", "error");
+            }
         };
 
         // FUNGSI TRIGGER KLIK UNTUK UNGGAH EXCEL
@@ -991,7 +1052,7 @@
             }
         }
 
-        // --- EVENT LISTENER UTAMA --- (Dipasang Langsung Tanpa Penundaan)
+        // --- EVENT LISTENER UTAMA ---
 
         document.getElementById('form-guru')?.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1004,126 +1065,163 @@
             window.showToast("Data tanda tangan Guru BK berhasil disimpan!");
         });
 
+        // --- STREAMING_CHUNK: Menyederhanakan proses parsing excel agar hanya memproses nama dan kelas saja... ---
+        // PARSING EXCEL SUPER CEPAT & RESPONS LANSUNG
         document.getElementById('file-upload')?.addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
 
-            document.getElementById('loading-text').innerText = "Menganalisis File Excel...";
+            document.getElementById('loading-text').innerText = "Membaca data berkas Excel...";
             document.getElementById('loading-overlay').style.display = 'flex';
 
-            try {
-                const data = await file.arrayBuffer();
-                const workbook = XLSX.read(data, { type: 'array' });
-                const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-                const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-                
-                let nameIdx = -1, classIdx = -1;
-                
-                for (let i = 0; i < Math.min(10, rows.length); i++) {
-                    const row = rows[i];
-                    if(!row) continue;
-                    for (let j = 0; j < row.length; j++) {
-                        const cellVal = String(row[j] || '').toLowerCase();
-                        if (cellVal.includes('nama')) nameIdx = j;
-                        if (cellVal.includes('kelas') || cellVal.includes('rombel')) classIdx = j;
-                    }
-                    if (nameIdx !== -1) break; 
-                }
-
-                if (nameIdx === -1) { nameIdx = 1; classIdx = 2; }
-                if (classIdx === -1) { classIdx = nameIdx + 1; }
-
-                let validStudents = [];
-                for (let i = 0; i < rows.length; i++) {
-                    const row = rows[i];
-                    if (!row || row.length === 0) continue;
+            // Sedikit timeout untuk merender overlay loading sebelum proses sinkron yang memakan daya CPU dimulai
+            setTimeout(async () => {
+                try {
+                    const data = await file.arrayBuffer();
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
                     
-                    const nama = String(row[nameIdx] || '').trim();
-                    const kelas = String(row[classIdx] || '').trim();
-
-                    if (!nama || nama.toLowerCase().includes('nama') || nama.toLowerCase().includes('contoh')) continue;
-                    if (nama.length < 3) continue;
-
-                    const uniqueId = 'std_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-                    validStudents.push({ id: uniqueId, nama: nama, kelas: kelas || 'Belum Ada Kelas', attendance: {}, tindakLanjut: {} });
-                }
-
-                if (validStudents.length === 0) {
-                    throw new Error("Sistem tidak mengenali letak Nama dan Kelas di Excel Anda. Pastikan nama kolom sesuai template.");
-                }
-
-                window.studentsData = [...window.studentsData, ...validStudents];
-                window.saveLocalData();
-                
-                if (isFirebaseActive && db) {
-                    let chunk = 0;
-                    const chunkSize = 400; // Limit Firestore Batch
-
-                    const processUploadChunk = async () => {
-                        try {
-                            const start = chunk * chunkSize;
-                            const end = Math.min(start + chunkSize, validStudents.length);
-                            
-                            if (start >= validStudents.length) {
-                                window.showToast("Sukses mengimpor " + validStudents.length + " siswa baru!", "success");
-                                document.getElementById('file-upload').value = ''; 
-                                document.getElementById('loading-overlay').style.display = 'none';
-                                return;
-                            }
-
-                            let batch = writeBatch(db);
-                            for (let i = start; i < end; i++) {
-                                const s = validStudents[i];
-                                const docRef = getStudentDoc(s.id);
-                                batch.set(docRef, { nama: s.nama, kelas: s.kelas, attendance: {}, tindakLanjut: {} });
-                            }
-
-                            const percent = Math.round((end / validStudents.length) * 100);
-                            document.getElementById('loading-text').innerText = "Menyimpan ke Cloud... " + percent + "%";
-                            
-                            await batch.commit();
-                            chunk++;
-                            
-                            // Gunakan requestAnimationFrame agar upload jauh lebih cepat dan lancar tanpa tersangkut
-                            requestAnimationFrame(processUploadChunk);
-                            
-                        } catch (err) {
-                            console.error(err);
-                            window.showToast("Gagal menyinkron ke cloud: Pastikan 'Rules' Firestore Anda diizinkan.", "error");
-                            document.getElementById('loading-overlay').style.display = 'none';
+                    let nameIdx = -1, classIdx = -1;
+                    
+                    // Deteksi kolom secara cerdas berdasarkan header baris awal
+                    for (let i = 0; i < Math.min(10, rows.length); i++) {
+                        const row = rows[i];
+                        if(!row) continue;
+                        for (let j = 0; j < row.length; j++) {
+                            const cellVal = String(row[j] || '').toLowerCase().trim();
+                            if (cellVal.includes('nama')) nameIdx = j;
+                            if (cellVal.includes('kelas') || cellVal.includes('rombel')) classIdx = j;
                         }
-                    };
+                        if (nameIdx !== -1) break; 
+                    }
 
-                    processUploadChunk();
-                } else {
+                    // Fallback default indeks jika tidak terdeteksi otomatis
+                    if (nameIdx === -1) nameIdx = 1; 
+                    if (classIdx === -1) classIdx = 2;
+
+                    let validStudents = [];
+                    for (let i = 0; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row || row.length === 0) continue;
+                        
+                        const nama = String(row[nameIdx] || '').trim();
+                        const kelas = String(row[classIdx] || '').trim();
+
+                        if (!nama || nama.toLowerCase().includes('nama') || nama.toLowerCase().includes('contoh') || nama.toLowerCase() === 'null') continue;
+                        if (nama.length < 3) continue;
+
+                        const uniqueId = 'std_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+                        validStudents.push({ 
+                            id: uniqueId, 
+                            nama: nama, 
+                            kelas: kelas && kelas.toLowerCase() !== 'null' ? kelas : 'Belum Ada Kelas', 
+                            attendance: {}, 
+                            tindakLanjut: {} 
+                        });
+                    }
+
+                    if (validStudents.length === 0) {
+                        throw new Error("Sistem tidak menemukan data siswa valid di berkas Excel ini. Silakan periksa kembali template kolom.");
+                    }
+
+                    // RESPONS SEKETIKA: Masukkan langsung ke data lokal agar UI langsung menampilkan perubahan
+                    window.studentsData = [...window.studentsData, ...validStudents];
+                    window.saveLocalData();
+                    
+                    // Sembunyikan layar loading utama agar user tahu data sudah dimuat ke layar dengan cepat
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    document.getElementById('file-upload').value = ''; 
+                    window.showToast(`Sukses memuat ${validStudents.length} siswa ke layar! Sinkronisasi ke server sedang berlangsung di latar belakang...`, "success");
+
+                    // PROSES LATAR BELAKANG: Kirim data ke Cloud secara non-blocking
+                    if (isFirebaseActive && db) {
+                        let chunk = 0;
+                        const chunkSize = 200; // Optimal batch size untuk firestore
+
+                        const processUploadChunk = async () => {
+                            try {
+                                const start = chunk * chunkSize;
+                                const end = Math.min(start + chunkSize, validStudents.length);
+                                
+                                if (start >= validStudents.length) {
+                                    window.showToast("Sinkronisasi data ke Cloud SMAN 3 Sorong Selesai!", "success");
+                                    return;
+                                }
+
+                                let batch = writeBatch(db);
+                                for (let i = start; i < end; i++) {
+                                    const s = validStudents[i];
+                                    const docRef = getStudentDoc(s.id);
+                                    batch.set(docRef, { nama: s.nama, kelas: s.kelas, attendance: {}, tindakLanjut: {} });
+                                }
+
+                                await batch.commit();
+                                chunk++;
+                                
+                                // Gunakan requestAnimationFrame untuk menjaga kelancaran browser
+                                requestAnimationFrame(processUploadChunk);
+                                
+                            } catch (err) {
+                                console.error("Cloud Sync Error:", err);
+                                window.showToast("Data tersimpan secara lokal, tetapi gagal disinkronkan ke cloud: Periksa jaringan.", "error");
+                            }
+                        };
+
+                        processUploadChunk();
+                    }
+
+                } catch (error) {
+                    console.error("Error Upload Excel:", error);
+                    window.showToast("Gagal membaca Excel: " + error.message, "error");
                     document.getElementById('file-upload').value = ''; 
                     document.getElementById('loading-overlay').style.display = 'none';
-                    window.showToast("Berhasil menambah " + validStudents.length + " siswa (Mode Offline)", "info");
                 }
-
-            } catch (error) {
-                console.error("Error Upload Excel:", error);
-                window.showToast("Gagal membaca Excel: " + error.message, "error");
-                document.getElementById('file-upload').value = ''; 
-                document.getElementById('loading-overlay').style.display = 'none';
-            }
+            }, 50);
         });
 
+        // --- STREAMING_CHUNK: Mengatur validasi kiriman formulir data tanpa kolom NISN... ---
         document.getElementById('form-add-student')?.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const id = document.getElementById('input-id').value;
             const nama = document.getElementById('input-nama').value.trim();
             const kelas = document.getElementById('input-kelas').value.trim();
             if(!nama || !kelas) return;
-            const uniqueId = 'std_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-            window.studentsData.push({ id: uniqueId, nama, kelas, attendance: {}, tindakLanjut: {} });
-            window.saveLocalData();
-            document.getElementById('input-nama').value = ''; document.getElementById('input-kelas').value = '';
-            window.closeModal();
 
-            if (isFirebaseActive && db) {
-                try { await setDoc(getStudentDoc(uniqueId), { nama, kelas, attendance: {}, tindakLanjut: {} }); } catch (e) {}
+            if (id) {
+                // Mode Edit: Hanya perbarui nama, dan kelas tanpa menyentuh attendance/tindakLanjut
+                const targetIndex = window.studentsData.findIndex(s => s.id === id);
+                if (targetIndex !== -1) {
+                    window.studentsData[targetIndex].nama = nama;
+                    window.studentsData[targetIndex].kelas = kelas;
+                    window.saveLocalData();
+
+                    if (isFirebaseActive && db) {
+                        try {
+                            const studentRef = getStudentDoc(id);
+                            await setDoc(studentRef, { nama, kelas }, { merge: true });
+                        } catch (e) {
+                            console.error("Gagal memperbarui ke server:", e);
+                        }
+                    }
+                    window.showToast("Data siswa berhasil diperbarui!");
+                }
+            } else {
+                // Mode Tambah Baru
+                const uniqueId = 'std_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                window.studentsData.push({ id: uniqueId, nama, kelas, attendance: {}, tindakLanjut: {} });
+                window.saveLocalData();
+
+                if (isFirebaseActive && db) {
+                    try { await setDoc(getStudentDoc(uniqueId), { nama, kelas, attendance: {}, tindakLanjut: {} }); } catch (e) {}
+                }
+                window.showToast("Siswa baru berhasil ditambahkan!");
             }
-            window.showToast("Siswa baru berhasil ditambahkan!");
+            
+            document.getElementById('input-id').value = '';
+            document.getElementById('input-nama').value = '';
+            document.getElementById('input-kelas').value = '';
+            window.closeModal();
         });
 
         document.getElementById('btn-google-login')?.addEventListener('click', (e) => {
